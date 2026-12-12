@@ -1,6 +1,5 @@
 package lk.ijse.first_sem_final_project.util;
 
-/** Remembers who is logged in so every page's sidebar can show the user. */
 public final class Session {
     private static Session instance;
 
