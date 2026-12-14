@@ -35,7 +35,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-public class ReportController {
+public class ReportPageController {
 
     private static final String SALES = "Sales report";
     private static final String DAILY = "Daily sales summary";

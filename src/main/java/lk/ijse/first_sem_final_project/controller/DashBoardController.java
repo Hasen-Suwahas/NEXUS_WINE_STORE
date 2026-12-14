@@ -349,11 +349,13 @@ public class DashBoardController {
     //  NAVIGATION
     @FXML
     private void navigate(ActionEvent e) {
+
         goTo((String) ((Node) e.getSource()).getUserData());
     }
 
     @FXML
     private void quickAction(ActionEvent e) {
+
         goTo((String) ((Node) e.getSource()).getUserData());
     }
 

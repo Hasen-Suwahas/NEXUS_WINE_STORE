@@ -14,8 +14,7 @@ public class SaleItemModel {
                 dto.getSaleId(),
                 dto.getProductId(),
                 dto.getQuantity(),
-                dto.getUnitPrice(),
-                dto.getSubtotal());
+                dto.getUnitPrice());
     }
 
     public ArrayList<SaleItemDto> getSaleItemsBySaleId(int saleId) throws SQLException, ClassNotFoundException {
@@ -23,12 +22,10 @@ public class SaleItemModel {
         ArrayList<SaleItemDto> list = new ArrayList<>();
         while (rs.next()) {
             list.add(new SaleItemDto(
-                    rs.getInt("sale_item_id"),
                     rs.getInt("sale_id"),
                     rs.getInt("product_id"),
                     rs.getInt("quantity"),
-                    rs.getBigDecimal("unit_price"),
-                    rs.getBigDecimal("subtotal")
+                    rs.getBigDecimal("unit_price")
             ));
         }
         return list;

@@ -10,10 +10,8 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @NoArgsConstructor
 public class SaleItemDto {
-    private int saleItemId;
     private int saleId;
     private int productId;
     private int quantity;
     private BigDecimal unitPrice;
-    private BigDecimal subtotal;
 }

@@ -8,10 +8,6 @@ import javafx.scene.control.Alert;
 import java.net.URL;
 import java.util.Map;
 
-/**
- * Opens a page by replacing the root of the current scene (same window).
- * Page keys are the userData values used by the sidebar buttons.
- */
 public final class Navigator {
 
     private static final Map<String, String> PAGES = Map.ofEntries(
@@ -25,6 +21,7 @@ public final class Navigator {
             Map.entry("Supplier",  "/view/SupplierPage.fxml"),
             Map.entry("Payment",   "/view/PaymentPage.fxml"),
             Map.entry("User",      "/view/UserPage.fxml"),
+            Map.entry("Report",    "/view/ReportPage.fxml"),
             Map.entry("Setting",   "/view/SettingPage.fxml"));
 
     private Navigator() {}
@@ -49,7 +46,6 @@ public final class Navigator {
             return false;
         }
     }
-
     private static void alert(Node from, String header, String text) {
         Alert a = new Alert(Alert.AlertType.INFORMATION, text);
         a.setHeaderText(header);
