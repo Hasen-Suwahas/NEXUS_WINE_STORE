@@ -10,7 +10,8 @@ import java.util.ArrayList;
 public class PurchaseItemModel {
 
     public boolean savePurchaseItem(PurchaseItemDto dto) throws SQLException, ClassNotFoundException {
-        return CrudUtil.execute("INSERT INTO purchase_items (purchase_id, product_id, quantity, unit_cost, subtotal) VALUES (?, ?, ?, ?, ?)",
+        return CrudUtil.execute("INSERT INTO purchase_items (purchase_item_id,purchase)id ,product_id, quantity, unit_cost, subtotal) VALUES (?, ?, ?, ?, ?)",
+                dto.getPurchaseItemId(),
                 dto.getPurchaseId(),
                 dto.getProductId(),
                 dto.getQuantity(),

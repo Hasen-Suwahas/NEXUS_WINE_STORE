@@ -10,13 +10,12 @@ import java.util.ArrayList;
 public class SaleItemModel {
 
     public boolean saveSaleItem(SaleItemDto dto) throws SQLException, ClassNotFoundException {
-        return CrudUtil.execute("INSERT INTO sale_items (sale_id, product_id, quantity, unit_price, subtotal) VALUES (?, ?, ?, ?, ?)",
+        return CrudUtil.execute("INSERT INTO sale_items (sale_id, product_id, quantity, unit_price) VALUES (?, ?, ?, ?, ?)",
                 dto.getSaleId(),
                 dto.getProductId(),
                 dto.getQuantity(),
                 dto.getUnitPrice());
     }
-
     public ArrayList<SaleItemDto> getSaleItemsBySaleId(int saleId) throws SQLException, ClassNotFoundException {
         ResultSet rs = CrudUtil.execute("SELECT * FROM sale_items WHERE sale_id = ?", saleId);
         ArrayList<SaleItemDto> list = new ArrayList<>();
