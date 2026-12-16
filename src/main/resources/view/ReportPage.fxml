@@ -72,7 +72,14 @@
             <Label fx:id="lblTitle" styleClass="rp-panel-title" text="Report" />
             <Label fx:id="lblSub" styleClass="rp-muted" text="" />
         </HBox>
-        <TableView fx:id="tblReport" styleClass="rp-table" VBox.vgrow="ALWAYS" />
+
+        <!-- columns always fill the full width, no horizontal scroll, no cut text -->
+        <TableView fx:id="tblReport" fixedCellSize="44" maxWidth="Infinity" styleClass="rp-table" VBox.vgrow="ALWAYS">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+
         <Label fx:id="lblStatus" styleClass="rp-muted" text="" />
     </VBox>
 </VBox>

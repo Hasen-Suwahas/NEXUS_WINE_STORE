@@ -182,3 +182,4 @@
 .rp-table .scroll-bar .decrement-button { -fx-padding: 0; -fx-background-color: transparent; }
 .rp-table .scroll-bar .increment-arrow,
 .rp-table .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
+.rp-table .column-header .label { -fx-alignment: CENTER; }

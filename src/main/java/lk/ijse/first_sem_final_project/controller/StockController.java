@@ -31,6 +31,17 @@ public class StockController extends BasePageController<StockController.StockRow
         textCol("Last Updated", 140, StockRow::updated);
         badgeCol("Status", 120, r -> stockStatus(r.qty(), r.reorder()));
         actionsCol(80, this::openEdit, null);
+        actionsCol(110, this::openEdit, this::openDelete);
+    }
+
+    // delete stock record
+    private void openDelete(StockRow r) {
+        if (!confirm("Delete Stock", "Delete the stock record of \"" + r.product() + "\"?\nThis cannot be undone.")) return;
+
+        try (Connection c = conn()) {
+            exec(c, "DELETE FROM stock WHERE stock_id = ?", r.stockId());
+        } catch (SQLException ex) { dbError(ex); return; }
+        refresh();
     }
 
     @Override

@@ -6,7 +6,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-
+//obj ekak hdnne natuw method ekaka colld krnn puluwan
 public class CrudUtil {
     public static  <T> T execute(String sql , Object... obj) throws ClassNotFoundException ,SQLException {
         Connection connection = DBConnection.getInstance().getConnection();

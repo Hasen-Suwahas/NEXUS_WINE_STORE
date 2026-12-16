@@ -28,7 +28,7 @@ public class CustomerController extends BasePageController<CustomerController.Cu
         textCol("Address", 200, CustomerRow::address);
         actionsCol(100, this::openEdit, this::delete);
     }
-
+//mysql customer table ekata data aragena customer roow list ekan hdanwa
     @Override
     protected List<CustomerRow> fetchRows(Connection c) throws SQLException {
         String sql = "SELECT customer_id, customer_name, COALESCE(phone,'') AS phone, COALESCE(email,'') AS email, "
@@ -41,14 +41,14 @@ public class CustomerController extends BasePageController<CustomerController.Cu
         }
         return list;
     }
-
+//search box eken type karana text eka customer data ekakd balnwa
     @Override
     protected boolean matches(CustomerRow r, String q) {
         return code("CU", r.id()).toLowerCase().contains(q) || text(r.name()).toLowerCase().contains(q)
                 || r.phone().toLowerCase().contains(q) || r.email().toLowerCase().contains(q)
                 || r.address().toLowerCase().contains(q);
     }
-
+// add ho edite from eka blnn puluwan
     @Override protected void onAdd() { openForm(null); }
     private void openEdit(CustomerRow r) { openForm(r); }
 
@@ -90,7 +90,7 @@ public class CustomerController extends BasePageController<CustomerController.Cu
         } catch (SQLException ex) { dbError(ex); return; }
         refresh();
     }
-
+//customer list ek CSV ekat export krnw
     @Override protected String exportName() { return "customers"; }
     @Override protected String[] csvHeader() { return new String[]{"ID", "Name", "Phone", "Email", "Address"}; }
     @Override protected String[] csvRow(CustomerRow r) {

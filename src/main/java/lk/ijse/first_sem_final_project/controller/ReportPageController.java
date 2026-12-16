@@ -62,6 +62,7 @@ public class ReportPageController {
     @FXML private Label lblCap1, lblCap2, lblCap3, lblVal1, lblVal2, lblVal3;
     @FXML private TableView<ObservableList<String>> tblReport;
 
+
     private Result lastResult;
     private String lastTitle = "report";
     private int requestId = 0;          // used to ignore results of an older, slower request
@@ -77,7 +78,8 @@ public class ReportPageController {
             if (v != null) runReport();
         });
 
-        tblReport.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        tblReport.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        tblReport.setFixedCellSize(44);
         tblReport.setPlaceholder(new Label("Nothing to show for this selection"));
         btnExport.setDisable(true);
 
@@ -345,11 +347,12 @@ public class ReportPageController {
             TableColumn<ObservableList<String>, String> col = new TableColumn<>(r.headers().get(i));
             col.setCellValueFactory(cd -> new SimpleStringProperty(cd.getValue().get(idx)));
             col.setSortable(false);
-            if (r.numeric().get(i)) {
-                col.getStyleClass().add("num");
-                col.setStyle("-fx-alignment: CENTER-RIGHT;");
-            }
+            col.setReorderable(false);
+            col.setPrefWidth(100);                      // same width for every column
+            col.setMinWidth(110);                       // so text is never cut ("A...", "16 De...")
+            col.setStyle("-fx-alignment: CENTER;");     // same alignment for every column
             tblReport.getColumns().add(col);
+
         }
         ObservableList<ObservableList<String>> data = FXCollections.observableArrayList();
         for (List<String> row : r.rows()) data.add(FXCollections.observableArrayList(row));

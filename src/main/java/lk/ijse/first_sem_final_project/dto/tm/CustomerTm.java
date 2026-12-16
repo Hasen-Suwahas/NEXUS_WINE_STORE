@@ -5,6 +5,14 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+
+//getter,setter,tostring
+//constractor hdnw
+//defolt constractar
+
+
+
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

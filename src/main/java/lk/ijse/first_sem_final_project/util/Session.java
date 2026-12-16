@@ -1,5 +1,5 @@
 package lk.ijse.first_sem_final_project.util;
-
+//User ගේ තොරතුරු තාවකාලිකව තියාගන්න භාවිතා කරන Singleton Design Pattern එකක්
 public final class Session {
     private static Session instance;
 

@@ -46,7 +46,7 @@ public class ForgotPasswordController {
         Platform.runLater(() -> txtUsername.requestFocus());
     }
 
-    // ---------------- STEP 1 : verify ----------------
+    // user name eka password eka verify krld bln eka
 
     @FXML
     private void onVerify() {
@@ -190,6 +190,7 @@ public class ForgotPasswordController {
     }
 
     // ---------------- back to login ----------------
+    //password eka save unt passe tikakin login eka open wenw window eka close wenaw
 
     @FXML
     private void onBackToLogin() {
@@ -211,7 +212,7 @@ public class ForgotPasswordController {
     }
 
     // ---------------- helpers ----------------
-
+// error sucseec masseage penwann database call backgriund threads run krnn udau krnw
     private void showMessage(String msg, boolean error) {
         lblMessage.setText(msg);
         lblMessage.setStyle(error ? ERR_STYLE : OK_STYLE);

@@ -1,11 +1,12 @@
 package lk.ijse.first_sem_final_project.model;
-
+//buissnase logic eka hadena eka
 import lk.ijse.first_sem_final_project.dto.PaymentDto;
 import lk.ijse.first_sem_final_project.util.CrudUtil;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+
 
 public class PaymentModel {
 
